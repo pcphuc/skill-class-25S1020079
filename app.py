@@ -66,5 +66,6 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
 if __name__ == "__main__":
     print("Đăng ký lớp kỹ năng")
     dang_ky("L01", "SV01")
-    dang_ky("L02", "SV02")
+    print("Chuyển L01 -> L03:", chuyen_lop("SV01", "L01", "L03"))  # True
+    print("Chuyển lại khi không có ở L01:", chuyen_lop("SV01", "L01", "L02"))  # False
     print("Tổng học phí:", xem_lop())
