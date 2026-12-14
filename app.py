@@ -7,7 +7,23 @@ lop = [
 ]
 
 def dang_ky(ma_lop, ma_sv):
-    pass
+    lop_tim_thay = None
+    for item in lop:
+        if item["ma"] == ma_lop:
+            lop_tim_thay = item
+            break
+
+    if lop_tim_thay is None:
+        return False
+
+    if len(lop_tim_thay["ds_sv"]) >= lop_tim_thay["si_so"]:
+        return False
+
+    if ma_sv in lop_tim_thay["ds_sv"]:
+        return False
+
+    lop_tim_thay["ds_sv"].append(ma_sv)
+    return True
 
 def xem_lop():
     pass
@@ -17,3 +33,5 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
 
 if __name__ == "__main__":
     print("Đăng ký lớp kỹ năng")
+    print(dang_ky("L01", "SV01"))  # True
+    print(dang_ky("L01", "SV01"))  # False (trùng SV)
