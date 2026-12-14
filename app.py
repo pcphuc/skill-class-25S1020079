@@ -26,12 +26,19 @@ def dang_ky(ma_lop, ma_sv):
     return True
 
 def xem_lop():
-    pass
+    tong_sv = 0
+    for item in lop:
+        so_sv_hien_tai = len(item["ds_sv"])
+        tong_sv = tong_sv + so_sv_hien_tai
+        print(f"{item['ma']} - {item['ten']}: {so_sv_hien_tai}/{item['si_so']}")
+    tong_hoc_phi = tong_sv * HOC_PHI
+    return tong_hoc_phi
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
     pass
 
 if __name__ == "__main__":
     print("Đăng ký lớp kỹ năng")
-    print(dang_ky("L01", "SV01"))  # True
-    print(dang_ky("L01", "SV01"))  # False (trùng SV)
+    dang_ky("L01", "SV01")
+    dang_ky("L02", "SV02")
+    print("Tổng học phí:", xem_lop())
